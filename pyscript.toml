@@ -18,4 +18,5 @@ packages = ["numpy", "scipy", "matplotlib"]
 "./html/14_asimetria_curtosis.html" = "./html/14_asimetria_curtosis.html"
 "./html/15_tendencia_central.html" = "./html/15_tendencia_central.html"
 "./html/16_cuantiles.html" = "./html/16_cuantiles.html"
+"./html/17_librerias.html" = "./html/17_librerias.html"
 "./html/inicio.html" = "./html/inicio.html"

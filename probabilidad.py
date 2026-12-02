@@ -440,6 +440,11 @@ def cuantiles(d):
     }
 
 
+def librerias(d):
+    # el tema 17 es solo la tabla del html, no hace cuentas
+    return {}
+
+
 # ---------- paginas ----------
 
 # numero de tema: (archivo html, funcion que hace las cuentas)
@@ -460,6 +465,7 @@ TEMAS = {
     "14": ("14_asimetria_curtosis.html", asimetria_curtosis),
     "15": ("15_tendencia_central.html", tendencia_central),
     "16": ("16_cuantiles.html", cuantiles),
+    "17": ("17_librerias.html", librerias),
 }
 
 

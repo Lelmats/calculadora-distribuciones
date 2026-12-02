@@ -71,6 +71,8 @@ button:hover { background: #2d5885; }
 table { width: 100%; border-collapse: collapse; }
 td { padding: 6px 4px; border-bottom: 1px solid #ddd; }
 td:last-child { text-align: right; font-family: "Courier New", monospace; font-weight: bold; }
+.librerias td:first-child { font-family: "Courier New", monospace; font-weight: bold; white-space: nowrap; vertical-align: top; }
+.librerias td:last-child { text-align: left; font-family: inherit; font-weight: normal; }
 
 .grafica { width: 100%; height: auto; display: block; }
 
