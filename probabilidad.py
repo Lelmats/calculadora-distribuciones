@@ -244,12 +244,26 @@ def poisson(d):
 
 
 def va_continua(d):
+    modo = dato(d, "modo", "formula")
     texto = dato(d, "f", "90*x^8*(1-x)")
     A = numero(d, "A", "0")
     B = numero(d, "B", "1")
+    xs_tabla = lista(d, "xs", "0, 0.5, 1")
+    fs_tabla = lista(d, "fs", "0, 2, 0")
 
-    def f(x):
-        return eval(texto.replace("^", "**"), {"__builtins__": {}, "exp": np.exp, "sqrt": np.sqrt}, {"x": x})
+    if modo == "tabla":
+        if len(xs_tabla) != len(fs_tabla):
+            raise ValueError("tiene que haber una f(x) por cada x")
+        A = min(xs_tabla)
+        B = max(xs_tabla)
+        texto = f"tabla de {len(xs_tabla)} puntos"
+
+        # entre los puntos de la tabla se une con lineas rectas
+        def f(x):
+            return np.interp(x, xs_tabla, fs_tabla)
+    else:
+        def f(x):
+            return eval(texto.replace("^", "**"), {"__builtins__": {}, "exp": np.exp, "sqrt": np.sqrt}, {"x": x})
 
     area = integrate.quad(f, A, B)[0]
     if abs(area - 1) > 0.01:

@@ -1,5 +1,5 @@
 <h1>8. Distribuciones de probabilidad continuas</h1>
-<p>Escribe una densidad f(x) y su rango. La probabilidad es el área bajo la curva. Usa ^ para potencias.</p>
+<p>Da la densidad f(x) con una fórmula (usa ^ para potencias) o con una tabla de valores x, f(x). La probabilidad es el área bajo la curva.</p>
 
 <details class="caja">
   <summary>Fórmulas</summary>
@@ -17,9 +17,17 @@
   <div>
     <h2>Parámetros</h2>
     <div class="caja">
-      <label>f(x) = <input name="f" value="{{f}}"></label>
-      <label>Desde A <input name="A" value="{{A}}"></label>
-      <label>Hasta B <input name="B" value="{{B}}"></label>
+      <label>Cómo das f(x)
+        <select name="modo">
+          <option value="formula">Con fórmula</option>
+          <option value="tabla">Con tabla de valores</option>
+        </select>
+      </label>
+      <label>f(x) = (si es fórmula) <input name="f" value="{{f}}"></label>
+      <label>Desde A (si es fórmula) <input name="A" value="{{A}}"></label>
+      <label>Hasta B (si es fórmula) <input name="B" value="{{B}}"></label>
+      <label>Valores de x (si es tabla) <input name="xs" value="{{xs}}"></label>
+      <label>f(x) de cada x (si es tabla) <input name="fs" value="{{fs}}"></label>
       <button>Actualizar</button>
     </div>
     {{codigo}}
