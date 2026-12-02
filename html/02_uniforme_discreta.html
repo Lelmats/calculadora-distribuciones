@@ -1,0 +1,51 @@
+<h1>2. Distribución uniforme discreta</h1>
+<p>Todos los valores tienen la misma probabilidad, como un dado justo.</p>
+
+<details class="caja">
+  <summary>Fórmulas</summary>
+  <ul class="formulas">
+    <li>p(x) = 1/n</li>
+    <li>F(x) = (valores ≤ x) / n</li>
+    <li>E(X) = Σx / n</li>
+    <li>V(X) = Σ(x − μ)² / n</li>
+  </ul>
+</details>
+
+<form>
+<div class="dos-columnas">
+  <div>
+    <h2>Parámetros</h2>
+    <div class="caja">
+      <label>Valores posibles <input name="valores" value="{{valores}}"></label>
+      <button>Actualizar</button>
+    </div>
+    {{codigo}}
+
+    <h2>Buscar una probabilidad</h2>
+    <div class="caja">
+      <div class="fila">P( <input name="consulta" value="{{consulta}}"> ) <button>Calcular</button></div>
+      <p class="chico">Ejemplos: x >= 5, x = 3, 2 <= x <= 4</p>
+      {{respuesta}}
+    </div>
+  </div>
+
+  <div>
+    <h2>Gráfica</h2>
+    <div class="caja">
+      <label class="ver">Ver
+        <select name="vista" onchange="this.form.requestSubmit()">
+          <option value="prob">Probabilidad p(x)</option>
+          <option value="acumulada">Acumulada F(x)</option>
+        </select>
+      </label>
+      {{grafica}}
+    </div>
+
+    <h2>Resumen</h2>
+    <div class="caja">
+      {{resumen}}
+    </div>
+  </div>
+</div>
+
+</form>

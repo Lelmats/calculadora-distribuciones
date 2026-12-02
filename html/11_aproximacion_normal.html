@@ -1,0 +1,53 @@
+<h1>11. Aproximación de la binomial a la normal</h1>
+<p>Con n grande, la binomial se calcula con la normal. Se suma o resta 0.5 (corrección por continuidad).</p>
+
+<details class="caja">
+  <summary>Fórmulas</summary>
+  <ul class="formulas">
+    <li>Se puede si n·p ≥ 5 y n·q ≥ 5</li>
+    <li>μ = n·p      σ = √(n·p·q)</li>
+    <li>P(X ≤ k) ≈ P(Y &lt; k + 0.5)      P(X ≥ k) ≈ P(Y &gt; k − 0.5)</li>
+    <li>P(X = k) ≈ P(k − 0.5 &lt; Y &lt; k + 0.5)</li>
+  </ul>
+</details>
+
+<form>
+<div class="dos-columnas">
+  <div>
+    <h2>Parámetros</h2>
+    <div class="caja">
+      <label>n (intentos) <input name="n" value="{{n}}"></label>
+      <label>p (probabilidad de éxito) <input name="p" value="{{p}}"></label>
+      <button>Actualizar</button>
+    </div>
+    {{codigo}}
+
+    <h2>Buscar una probabilidad</h2>
+    <div class="caja">
+      <div class="fila">P( <input name="consulta" value="{{consulta}}"> ) <button>Calcular</button></div>
+      <p class="chico">Ejemplos: 30 <= x <= 45, x <= 35, x >= 50, x = 40</p>
+      {{respuesta}}
+    </div>
+  </div>
+
+  <div>
+    <h2>Gráfica</h2>
+    <div class="caja">
+      <label class="ver">Ver
+        <select name="vista" onchange="this.form.requestSubmit()">
+          <option value="prob">Probabilidad p(x)</option>
+          <option value="acumulada">Acumulada F(x)</option>
+        </select>
+      </label>
+      {{grafica}}
+      <p class="chico">Barras = binomial exacta, línea = la normal.</p>
+    </div>
+
+    <h2>Resumen</h2>
+    <div class="caja">
+      {{resumen}}
+    </div>
+  </div>
+</div>
+
+</form>

@@ -1,0 +1,56 @@
+<h1>6. Distribución geométrica</h1>
+<p>Caso r = 1 de la binomial negativa: hasta el primer éxito.</p>
+
+<details class="caja">
+  <summary>Fórmulas</summary>
+  <ul class="formulas">
+    <li>Fallas:   p(x) = p · q^x,   F(x) = 1 − q^(x+1),   E(X) = q/p</li>
+    <li>Intentos: p(x) = p · q^(x−1),   F(x) = 1 − q^x,   E(X) = 1/p</li>
+    <li>V(X) = q/p²</li>
+  </ul>
+</details>
+
+<form>
+<div class="dos-columnas">
+  <div>
+    <h2>Parámetros</h2>
+    <div class="caja">
+      <label>Qué cuenta X
+        <select name="modo">
+          <option value="fallas">X = fallas antes del éxito</option>
+          <option value="intentos">X = intento en que llega el éxito</option>
+        </select>
+      </label>
+      <label>p (probabilidad de éxito) <input name="p" value="{{p}}"></label>
+      <button>Actualizar</button>
+    </div>
+    {{codigo}}
+
+    <h2>Buscar una probabilidad</h2>
+    <div class="caja">
+      <div class="fila">P( <input name="consulta" value="{{consulta}}"> ) <button>Calcular</button></div>
+      <p class="chico">Ejemplos: x <= 2, x = 2, x > 3</p>
+      {{respuesta}}
+    </div>
+  </div>
+
+  <div>
+    <h2>Gráfica</h2>
+    <div class="caja">
+      <label class="ver">Ver
+        <select name="vista" onchange="this.form.requestSubmit()">
+          <option value="prob">Probabilidad p(x)</option>
+          <option value="acumulada">Acumulada F(x)</option>
+        </select>
+      </label>
+      {{grafica}}
+    </div>
+
+    <h2>Resumen</h2>
+    <div class="caja">
+      {{resumen}}
+    </div>
+  </div>
+</div>
+
+</form>

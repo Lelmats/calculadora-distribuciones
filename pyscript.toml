@@ -1,0 +1,21 @@
+# configuracion de pyscript: librerias y archivos que python necesita
+packages = ["numpy", "scipy", "matplotlib"]
+
+[files]
+"./html/01_va_discreta.html" = "./html/01_va_discreta.html"
+"./html/02_uniforme_discreta.html" = "./html/02_uniforme_discreta.html"
+"./html/03_binomial.html" = "./html/03_binomial.html"
+"./html/04_hipergeometrica.html" = "./html/04_hipergeometrica.html"
+"./html/05_binomial_negativa.html" = "./html/05_binomial_negativa.html"
+"./html/06_geometrica.html" = "./html/06_geometrica.html"
+"./html/07_poisson.html" = "./html/07_poisson.html"
+"./html/08_va_continua.html" = "./html/08_va_continua.html"
+"./html/09_uniforme_continua.html" = "./html/09_uniforme_continua.html"
+"./html/10_normal.html" = "./html/10_normal.html"
+"./html/11_aproximacion_normal.html" = "./html/11_aproximacion_normal.html"
+"./html/12_exponencial.html" = "./html/12_exponencial.html"
+"./html/13_poisson_exponencial.html" = "./html/13_poisson_exponencial.html"
+"./html/14_asimetria_curtosis.html" = "./html/14_asimetria_curtosis.html"
+"./html/15_tendencia_central.html" = "./html/15_tendencia_central.html"
+"./html/16_cuantiles.html" = "./html/16_cuantiles.html"
+"./html/inicio.html" = "./html/inicio.html"

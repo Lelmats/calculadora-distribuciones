@@ -1,0 +1,59 @@
+<h1>9. Distribución uniforme continua</h1>
+<p>Cualquier valor entre A y B es igual de probable. La gráfica es un rectángulo.</p>
+
+<details class="caja">
+  <summary>Fórmulas</summary>
+  <ul class="formulas">
+    <li>f(x) = 1/(B − A)</li>
+    <li>F(x) = (x − A)/(B − A)</li>
+    <li>E(X) = (A + B)/2</li>
+    <li>V(X) = (B − A)²/12</li>
+  </ul>
+</details>
+
+<form>
+<div class="dos-columnas">
+  <div>
+    <h2>Parámetros</h2>
+    <div class="caja">
+      <label>A <input name="A" value="{{A}}"></label>
+      <label>B <input name="B" value="{{B}}"></label>
+      <button>Actualizar</button>
+    </div>
+    {{codigo}}
+
+    <h2>Buscar una probabilidad</h2>
+    <div class="caja">
+      <div class="fila">P( <input name="consulta" value="{{consulta}}"> ) <button>Calcular</button></div>
+      <p class="chico">Ejemplos: 10 < x < 15, x <= 12, x > 18</p>
+      {{respuesta}}
+    </div>
+
+    <h2>Buscar x (percentil)</h2>
+    <div class="caja">
+      <div class="fila">P(X ≤ x) = <input name="q" value="{{q}}"> <button>Buscar x</button></div>
+      <p class="chico">Percentil 90 → 0.90</p>
+      {{percentil}}
+    </div>
+  </div>
+
+  <div>
+    <h2>Gráfica</h2>
+    <div class="caja">
+      <label class="ver">Ver
+        <select name="vista" onchange="this.form.requestSubmit()">
+          <option value="prob">Densidad f(x)</option>
+          <option value="acumulada">Acumulada F(x)</option>
+        </select>
+      </label>
+      {{grafica}}
+    </div>
+
+    <h2>Resumen</h2>
+    <div class="caja">
+      {{resumen}}
+    </div>
+  </div>
+</div>
+
+</form>

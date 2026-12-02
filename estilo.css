@@ -1,0 +1,84 @@
+/* estilos de la calculadora */
+
+body {
+  margin: 0;
+  display: flex;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  color: #222;
+  background: #f4f4f4;
+}
+
+/* menu de la izquierda */
+nav {
+  width: 250px;
+  flex-shrink: 0;
+  padding: 20px 14px;
+  background: #e8e8e8;
+  border-right: 1px solid #ccc;
+  height: 100vh;
+  overflow-y: auto;
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+}
+nav .titulo { display: block; font-size: 20px; font-weight: bold; color: #222; text-decoration: none; margin-bottom: 14px; }
+nav ol { list-style: none; padding: 0; margin: 0; }
+nav li a { display: block; padding: 5px 6px; color: #333; text-decoration: none; font-size: 14px; }
+nav li a:hover { background: #d8d8d8; }
+nav a.actual { background: #3a6ea5; color: white; }
+.ver { display: inline-block; margin-bottom: 6px; }
+.ver select { display: inline-block; width: auto; margin-left: 6px; }
+
+main { flex: 1; padding: 20px 30px 50px; max-width: 1500px; }
+
+h1 { font-size: 26px; margin: 0 0 6px; }
+h2 { font-size: 16px; margin: 20px 0 6px; }
+
+.caja {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 12px 14px;
+}
+details.caja { margin-top: 16px; }
+summary { cursor: pointer; font-weight: bold; }
+.formulas { font-family: "Courier New", monospace; font-size: 15px; }
+
+/* izquierda los datos (1/3) y derecha la grafica (2/3) */
+.dos-columnas { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
+/* para que las dos columnas terminen igual */
+.dos-columnas > div { display: flex; flex-direction: column; }
+.dos-columnas > div > .caja:last-child { flex: 1; }
+
+label { display: block; margin-bottom: 10px; font-size: 13px; color: #555; }
+input, select { display: block; width: 100%; box-sizing: border-box; padding: 6px; margin-top: 3px; font-size: 15px; border: 1px solid #aaa; border-radius: 3px; }
+button { padding: 7px 16px; font-size: 14px; color: white; background: #3a6ea5; border: none; border-radius: 3px; cursor: pointer; }
+button:hover { background: #2d5885; }
+
+.fila { display: flex; align-items: center; gap: 6px; font-family: "Courier New", monospace; font-weight: bold; }
+.fila input { margin: 0; flex: 1; }
+
+.codigo { font-family: "Courier New", monospace; font-size: 13px; background: #eee; padding: 6px 8px; margin: 8px 0 0; }
+.respuesta { font-family: "Courier New", monospace; font-weight: bold; font-size: 16px; background: #eef3fa; padding: 8px; margin-bottom: 0; }
+.error { color: #a00; background: #fde8e8; padding: 8px; }
+.chico { font-size: 12px; color: #666; }
+.chico a { color: #3a6ea5; margin-right: 6px; }
+
+.pestanas a { font-size: 13px; color: #3a6ea5; margin-right: 10px; }
+.pestanas a.activa { font-weight: bold; color: #222; text-decoration: none; }
+
+table { width: 100%; border-collapse: collapse; }
+td { padding: 6px 4px; border-bottom: 1px solid #ddd; }
+td:last-child { text-align: right; font-family: "Courier New", monospace; font-weight: bold; }
+
+.grafica { width: 100%; height: auto; display: block; }
+
+/* pantallas chicas: una sola columna */
+@media (max-width: 1100px) {
+  .dos-columnas { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  body { flex-direction: column; }
+  nav { width: 100%; height: auto; position: static; }
+}

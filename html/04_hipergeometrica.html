@@ -1,0 +1,52 @@
+<h1>4. Distribución hipergeométrica</h1>
+<p>Se saca una muestra sin reemplazo de una población chica con M éxitos.</p>
+
+<details class="caja">
+  <summary>Fórmulas</summary>
+  <ul class="formulas">
+    <li>h(x) = C(M, x) · C(N − M, n − x) / C(N, n)</li>
+    <li>E(X) = n·M/N</li>
+    <li>V(X) = [(N − n)/(N − 1)] · n · (M/N) · (1 − M/N)</li>
+  </ul>
+</details>
+
+<form>
+<div class="dos-columnas">
+  <div>
+    <h2>Parámetros</h2>
+    <div class="caja">
+      <label>N (población) <input name="N" value="{{N}}"></label>
+      <label>M (éxitos en la población) <input name="M" value="{{M}}"></label>
+      <label>n (tamaño de la muestra) <input name="n" value="{{n}}"></label>
+      <button>Actualizar</button>
+    </div>
+    {{codigo}}
+
+    <h2>Buscar una probabilidad</h2>
+    <div class="caja">
+      <div class="fila">P( <input name="consulta" value="{{consulta}}"> ) <button>Calcular</button></div>
+      <p class="chico">Ejemplos: x >= 4, x = 3, x <= 2</p>
+      {{respuesta}}
+    </div>
+  </div>
+
+  <div>
+    <h2>Gráfica</h2>
+    <div class="caja">
+      <label class="ver">Ver
+        <select name="vista" onchange="this.form.requestSubmit()">
+          <option value="prob">Probabilidad p(x)</option>
+          <option value="acumulada">Acumulada F(x)</option>
+        </select>
+      </label>
+      {{grafica}}
+    </div>
+
+    <h2>Resumen</h2>
+    <div class="caja">
+      {{resumen}}
+    </div>
+  </div>
+</div>
+
+</form>

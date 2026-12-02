@@ -1,0 +1,66 @@
+<h1>12. Distribución exponencial</h1>
+<p>Tiempo de espera hasta un evento. Puedes dar la tasa λ o la media β. Si empieza en c ≠ 0, es la versión desplazada.</p>
+
+<details class="caja">
+  <summary>Fórmulas</summary>
+  <ul class="formulas">
+    <li>f(x) = λ · e^(−λ(x − c))</li>
+    <li>F(x) = 1 − e^(−λ(x − c))</li>
+    <li>P(X &gt; x) = e^(−λ(x − c))</li>
+    <li>λ = 1/β      E(X) = c + 1/λ      V(X) = 1/λ²</li>
+    <li>Percentil: x = c − ln(1 − q)/λ</li>
+  </ul>
+</details>
+
+<form>
+<div class="dos-columnas">
+  <div>
+    <h2>Parámetros</h2>
+    <div class="caja">
+      <label>Qué te dan
+        <select name="modo">
+          <option value="lam">λ (tasa)</option>
+          <option value="beta">β (media)</option>
+        </select>
+      </label>
+      <label>Valor de λ o β <input name="valor" value="{{valor}}"></label>
+      <label>c (desplazamiento, 0 si no hay) <input name="c" value="{{c}}"></label>
+      <button>Actualizar</button>
+    </div>
+    {{codigo}}
+
+    <h2>Buscar una probabilidad</h2>
+    <div class="caja">
+      <div class="fila">P( <input name="consulta" value="{{consulta}}"> ) <button>Calcular</button></div>
+      <p class="chico">Ejemplos: x <= 6, x > 6, 2 < x < 8</p>
+      {{respuesta}}
+    </div>
+
+    <h2>Buscar x (percentil)</h2>
+    <div class="caja">
+      <div class="fila">P(X ≤ x) = <input name="q" value="{{q}}"> <button>Buscar x</button></div>
+      <p class="chico">Percentil 90 → 0.90</p>
+      {{percentil}}
+    </div>
+  </div>
+
+  <div>
+    <h2>Gráfica</h2>
+    <div class="caja">
+      <label class="ver">Ver
+        <select name="vista" onchange="this.form.requestSubmit()">
+          <option value="prob">Densidad f(x)</option>
+          <option value="acumulada">Acumulada F(x)</option>
+        </select>
+      </label>
+      {{grafica}}
+    </div>
+
+    <h2>Resumen</h2>
+    <div class="caja">
+      {{resumen}}
+    </div>
+  </div>
+</div>
+
+</form>

@@ -1,0 +1,60 @@
+<h1>13. Procesos de Poisson y exponencial</h1>
+<p>Con la misma tasa α: Poisson cuenta cuántos eventos hay en t, y la exponencial mide cuánto esperas al primero.</p>
+
+<details class="caja">
+  <summary>Fórmulas</summary>
+  <ul class="formulas">
+    <li>N(t) ~ Poisson con μ = α·t</li>
+    <li>T ~ exponencial con λ = α</li>
+    <li>P(T &gt; t) = P(N(t) = 0) = e^(−α·t)</li>
+    <li>E(T) = 1/α</li>
+  </ul>
+</details>
+
+<form>
+<div class="dos-columnas">
+  <div>
+    <h2>Parámetros</h2>
+    <div class="caja">
+      <label>α (eventos por unidad de tiempo) <input name="alfa" value="{{alfa}}"></label>
+      <label>t (tiempo a revisar) <input name="t" value="{{t}}"></label>
+      <button>Actualizar</button>
+    </div>
+    {{codigo}}
+
+    <h2>Buscar una probabilidad</h2>
+    <div class="caja">
+      <div class="fila">P( <input name="consulta" value="{{consulta}}"> ) <button>Calcular</button></div>
+      <p class="chico">Ejemplos: x > 1, x <= 0.5, 0.25 < x < 1</p>
+      {{respuesta}}
+    </div>
+
+    <h2>Buscar x (percentil)</h2>
+    <div class="caja">
+      <div class="fila">P(X ≤ x) = <input name="q" value="{{q}}"> <button>Buscar x</button></div>
+      <p class="chico">Percentil 90 → 0.90</p>
+      {{percentil}}
+    </div>
+  </div>
+
+  <div>
+    <h2>Gráfica</h2>
+    <div class="caja">
+      <label class="ver">Ver
+        <select name="vista" onchange="this.form.requestSubmit()">
+          <option value="prob">Densidad f(x)</option>
+          <option value="acumulada">Acumulada F(x)</option>
+        </select>
+      </label>
+      {{grafica}}
+    </div>
+
+    <h2>Resumen</h2>
+    <div class="caja">
+      {{resumen}}
+    </div>
+  </div>
+</div>
+
+</form>
+

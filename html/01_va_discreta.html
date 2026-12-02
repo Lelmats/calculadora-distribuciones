@@ -1,0 +1,53 @@
+<h1>1. Variables aleatorias discretas</h1>
+<p>Escribe los valores de X y sus probabilidades. Revisa que sumen 1 y calcula F(x), la media y la varianza.</p>
+
+<details class="caja">
+  <summary>Fórmulas</summary>
+  <ul class="formulas">
+    <li>Σ p(x) = 1</li>
+    <li>F(x) = P(X ≤ x)</li>
+    <li>E(X) = Σ x · p(x)</li>
+    <li>V(X) = E(X²) − [E(X)]²</li>
+    <li>σ = √V(X)</li>
+  </ul>
+</details>
+
+<form>
+<div class="dos-columnas">
+  <div>
+    <h2>Parámetros</h2>
+    <div class="caja">
+      <label>Valores de x <input name="valores" value="{{valores}}"></label>
+      <label>p(x) de cada valor <input name="probs" value="{{probs}}"></label>
+      <button>Actualizar</button>
+    </div>
+    {{codigo}}
+
+    <h2>Buscar una probabilidad</h2>
+    <div class="caja">
+      <div class="fila">P( <input name="consulta" value="{{consulta}}"> ) <button>Calcular</button></div>
+      <p class="chico">Ejemplos: x <= 1, x = 2, 1 <= x <= 2, x > 0</p>
+      {{respuesta}}
+    </div>
+  </div>
+
+  <div>
+    <h2>Gráfica</h2>
+    <div class="caja">
+      <label class="ver">Ver
+        <select name="vista" onchange="this.form.requestSubmit()">
+          <option value="prob">Probabilidad p(x)</option>
+          <option value="acumulada">Acumulada F(x)</option>
+        </select>
+      </label>
+      {{grafica}}
+    </div>
+
+    <h2>Resumen</h2>
+    <div class="caja">
+      {{resumen}}
+    </div>
+  </div>
+</div>
+
+</form>

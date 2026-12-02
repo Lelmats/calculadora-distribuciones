@@ -1,0 +1,58 @@
+<h1>5. Distribución binomial negativa</h1>
+<p>Se repiten intentos hasta lograr r éxitos. Elige si X cuenta las fallas o el número del intento.</p>
+
+<details class="caja">
+  <summary>Fórmulas</summary>
+  <ul class="formulas">
+    <li>Fallas:   nb(x) = C(x + r − 1, r − 1) · p^r · q^x,   E(X) = r·q/p</li>
+    <li>Intentos: b*(x) = C(x − 1, r − 1) · p^r · q^(x − r),   E(X) = r/p</li>
+    <li>V(X) = r·q/p²      q = 1 − p</li>
+    <li>F(x) = Σ p(t) para t ≤ x</li>
+  </ul>
+</details>
+
+<form>
+<div class="dos-columnas">
+  <div>
+    <h2>Parámetros</h2>
+    <div class="caja">
+      <label>Qué cuenta X
+        <select name="modo">
+          <option value="fallas">X = fallas antes del éxito</option>
+          <option value="intentos">X = intento en que llega el éxito</option>
+        </select>
+      </label>
+      <label>r (éxitos que se buscan) <input name="r" value="{{r}}"></label>
+      <label>p (probabilidad de éxito) <input name="p" value="{{p}}"></label>
+      <button>Actualizar</button>
+    </div>
+    {{codigo}}
+
+    <h2>Buscar una probabilidad</h2>
+    <div class="caja">
+      <div class="fila">P( <input name="consulta" value="{{consulta}}"> ) <button>Calcular</button></div>
+      <p class="chico">Ejemplos: x <= 10, x = 10, x > 15</p>
+      {{respuesta}}
+    </div>
+  </div>
+
+  <div>
+    <h2>Gráfica</h2>
+    <div class="caja">
+      <label class="ver">Ver
+        <select name="vista" onchange="this.form.requestSubmit()">
+          <option value="prob">Probabilidad p(x)</option>
+          <option value="acumulada">Acumulada F(x)</option>
+        </select>
+      </label>
+      {{grafica}}
+    </div>
+
+    <h2>Resumen</h2>
+    <div class="caja">
+      {{resumen}}
+    </div>
+  </div>
+</div>
+
+</form>

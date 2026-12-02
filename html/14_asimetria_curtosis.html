@@ -1,0 +1,35 @@
+<h1>14. Asimetría y curtosis</h1>
+<p>Mide si los datos están cargados a un lado (asimetría) y qué tan picudos son (curtosis).</p>
+
+<details class="caja">
+  <summary>Fórmulas</summary>
+  <ul class="formulas">
+    <li>mk = Σ(x − x̄)^k / n</li>
+    <li>g1 = m3 / m2^(3/2)</li>
+    <li>Pearson = 3(x̄ − mediana)/σ</li>
+    <li>β2 = m4 / m2²  (normal = 3)</li>
+    <li>g2 = β2 − 3</li>
+  </ul>
+</details>
+
+<div class="dos-columnas">
+  <div>
+    <h2>Datos</h2>
+    <form class="caja">
+      <label>Datos (separados por coma) <input name="datos" value="{{datos}}"></label>
+      <button>Calcular</button>
+    </form>
+
+    <h2>Resultados</h2>
+    <div class="caja">
+      {{resultados}}
+    </div>
+  </div>
+
+  <div>
+    <h2>Gráfica</h2>
+    <div class="caja">
+      {{grafica}}
+    </div>
+  </div>
+</div>

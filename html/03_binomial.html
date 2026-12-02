@@ -1,0 +1,52 @@
+<h1>3. Distribución binomial</h1>
+<p>n intentos fijos e independientes, cada uno con éxito o fracaso y la misma p.</p>
+
+<details class="caja">
+  <summary>Fórmulas</summary>
+  <ul class="formulas">
+    <li>b(x; n, p) = C(n, x) · p^x · (1 − p)^(n − x)</li>
+    <li>F(x) = Σ b(t; n, p) para t ≤ x</li>
+    <li>E(X) = n·p</li>
+    <li>V(X) = n·p·(1 − p)</li>
+  </ul>
+</details>
+
+<form>
+<div class="dos-columnas">
+  <div>
+    <h2>Parámetros</h2>
+    <div class="caja">
+      <label>n (intentos) <input name="n" value="{{n}}"></label>
+      <label>p (probabilidad de éxito) <input name="p" value="{{p}}"></label>
+      <button>Actualizar</button>
+    </div>
+    {{codigo}}
+
+    <h2>Buscar una probabilidad</h2>
+    <div class="caja">
+      <div class="fila">P( <input name="consulta" value="{{consulta}}"> ) <button>Calcular</button></div>
+      <p class="chico">Ejemplos: 2 <= x <= 4, x = 3, x < 2, x >= 1</p>
+      {{respuesta}}
+    </div>
+  </div>
+
+  <div>
+    <h2>Gráfica</h2>
+    <div class="caja">
+      <label class="ver">Ver
+        <select name="vista" onchange="this.form.requestSubmit()">
+          <option value="prob">Probabilidad p(x)</option>
+          <option value="acumulada">Acumulada F(x)</option>
+        </select>
+      </label>
+      {{grafica}}
+    </div>
+
+    <h2>Resumen</h2>
+    <div class="caja">
+      {{resumen}}
+    </div>
+  </div>
+</div>
+
+</form>

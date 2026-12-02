@@ -1,0 +1,60 @@
+<h1>10. Distribución normal</h1>
+<p>Se tipifica con Z y se usa la tabla del área entre 0 y Z, como en clase. También busca percentiles.</p>
+
+<details class="caja">
+  <summary>Fórmulas</summary>
+  <ul class="formulas">
+    <li>f(x) = 1/(σ√(2π)) · e^(−(x − μ)²/(2σ²))</li>
+    <li>Tipificación: Z = (X − μ)/σ</li>
+    <li>tabla(Z) = área entre 0 y Z      Φ(Z) = 0.5 + tabla(Z)</li>
+    <li>Una orilla: 0.5 ± tabla.  Dos límites: se suman (signos distintos) o se restan (mismo signo)</li>
+    <li>Percentil: x = μ + Z·σ</li>
+  </ul>
+</details>
+
+<form>
+<div class="dos-columnas">
+  <div>
+    <h2>Parámetros</h2>
+    <div class="caja">
+      <label>μ (media) <input name="mu" value="{{mu}}"></label>
+      <label>σ (desviación) <input name="sigma" value="{{sigma}}"></label>
+      <button>Actualizar</button>
+    </div>
+    {{codigo}}
+
+    <h2>Buscar una probabilidad</h2>
+    <div class="caja">
+      <div class="fila">P( <input name="consulta" value="{{consulta}}"> ) <button>Calcular</button></div>
+      <p class="chico">Ejemplos: 14 < x < 18, x <= 17, x > 16.5</p>
+      {{respuesta}}
+    </div>
+
+    <h2>Buscar x (percentil)</h2>
+    <div class="caja">
+      <div class="fila">P(X ≤ x) = <input name="q" value="{{q}}"> <button>Buscar x</button></div>
+      <p class="chico">Percentil 90 → 0.90</p>
+      {{percentil}}
+    </div>
+  </div>
+
+  <div>
+    <h2>Gráfica</h2>
+    <div class="caja">
+      <label class="ver">Ver
+        <select name="vista" onchange="this.form.requestSubmit()">
+          <option value="prob">Densidad f(x)</option>
+          <option value="acumulada">Acumulada F(x)</option>
+        </select>
+      </label>
+      {{grafica}}
+    </div>
+
+    <h2>Resumen</h2>
+    <div class="caja">
+      {{resumen}}
+    </div>
+  </div>
+</div>
+
+</form>

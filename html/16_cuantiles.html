@@ -1,0 +1,42 @@
+<h1>16. Cuantiles, deciles, cuartiles y percentiles</h1>
+<p>Parten los datos ordenados en 4 (cuartiles), 10 (deciles) o 100 (percentiles) partes.</p>
+
+<details class="caja">
+  <summary>Fórmulas</summary>
+  <ul class="formulas">
+    <li>Cuartil k: posición = k(n + 1)/4</li>
+    <li>Decil k: posición = k(n + 1)/10</li>
+    <li>Percentil k: posición = k(n + 1)/100</li>
+    <li>Con decimales: x_i + (decimales)·(x_(i+1) − x_i)</li>
+  </ul>
+</details>
+
+<div class="dos-columnas">
+  <div>
+    <h2>Datos</h2>
+    <form class="caja">
+      <label>Datos (separados por coma) <input name="datos" value="{{datos}}"></label>
+      <label>Qué buscas
+        <select name="tipo">
+          <option value="4">Cuartil</option>
+          <option value="10">Decil</option>
+          <option value="100">Percentil</option>
+        </select>
+      </label>
+      <label>k (cuál: Q1 → 1, D7 → 7, P90 → 90) <input name="k" value="{{k}}"></label>
+      <button>Calcular</button>
+    </form>
+
+    <h2>Resultados</h2>
+    <div class="caja">
+      {{resultados}}
+    </div>
+  </div>
+
+  <div>
+    <h2>Gráfica</h2>
+    <div class="caja">
+      {{grafica}}
+    </div>
+  </div>
+</div>

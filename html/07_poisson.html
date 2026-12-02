@@ -1,0 +1,62 @@
+<h1>7. Distribución de Poisson</h1>
+<p>Cuenta eventos en un tiempo o espacio. μ puede darse directo, como α·t o como n·p.</p>
+
+<details class="caja">
+  <summary>Fórmulas</summary>
+  <ul class="formulas">
+    <li>p(x; μ) = e^(−μ) · μ^x / x!</li>
+    <li>F(x) = Σ p(t; μ) para t ≤ x</li>
+    <li>μ = α·t  (proceso)    μ = n·p  (aproximación)</li>
+    <li>E(X) = V(X) = μ</li>
+  </ul>
+</details>
+
+<form>
+<div class="dos-columnas">
+  <div>
+    <h2>Parámetros</h2>
+    <div class="caja">
+      <label>Cómo obtener μ
+        <select name="modo">
+          <option value="directo">μ directa</option>
+          <option value="proceso">μ = α·t</option>
+          <option value="aprox">μ = n·p</option>
+        </select>
+      </label>
+      <label>μ (si es directa) <input name="mu" value="{{mu}}"></label>
+      <label>α (tasa por unidad) <input name="alfa" value="{{alfa}}"></label>
+      <label>t (tiempo o espacio) <input name="t" value="{{t}}"></label>
+      <label>n (para n·p) <input name="n" value="{{n}}"></label>
+      <label>p (para n·p) <input name="p" value="{{p}}"></label>
+      <button>Actualizar</button>
+    </div>
+    {{codigo}}
+
+    <h2>Buscar una probabilidad</h2>
+    <div class="caja">
+      <div class="fila">P( <input name="consulta" value="{{consulta}}"> ) <button>Calcular</button></div>
+      <p class="chico">Ejemplos: x <= 4, x = 0, x > 6, 2 <= x <= 5</p>
+      {{respuesta}}
+    </div>
+  </div>
+
+  <div>
+    <h2>Gráfica</h2>
+    <div class="caja">
+      <label class="ver">Ver
+        <select name="vista" onchange="this.form.requestSubmit()">
+          <option value="prob">Probabilidad p(x)</option>
+          <option value="acumulada">Acumulada F(x)</option>
+        </select>
+      </label>
+      {{grafica}}
+    </div>
+
+    <h2>Resumen</h2>
+    <div class="caja">
+      {{resumen}}
+    </div>
+  </div>
+</div>
+
+</form>

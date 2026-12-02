@@ -1,0 +1,41 @@
+<h1>15. Medidas de tendencia central</h1>
+<p>Media, mediana y moda, con datos sueltos o agrupados en clases. Si tus clases son 10–19, 20–29, usa límites reales: 9.5–19.5, 19.5–29.5.</p>
+
+<details class="caja">
+  <summary>Fórmulas</summary>
+  <ul class="formulas">
+    <li>Media x̄ = Σx / n      (agrupados: Σ f·xm / n)</li>
+    <li>Mediana: posición (n + 1)/2   (agrupados: L + ((n/2 − F_ant)/f)·c)</li>
+    <li>Moda: el que más se repite   (agrupados: L + (d1/(d1 + d2))·c)</li>
+  </ul>
+</details>
+
+<div class="dos-columnas">
+  <div>
+    <h2>Datos</h2>
+    <form class="caja">
+      <label>Tipo de datos
+        <select name="modo">
+          <option value="sueltos">Datos sueltos</option>
+          <option value="agrupados">Agrupados en clases</option>
+        </select>
+      </label>
+      <label>Datos sueltos (separados por coma) <input name="datos" value="{{datos}}"></label>
+      <label>Clases (agrupados) <input name="clases" value="{{clases}}"></label>
+      <label>Frecuencias (agrupados) <input name="frecuencias" value="{{frecuencias}}"></label>
+      <button>Calcular</button>
+    </form>
+
+    <h2>Resultados</h2>
+    <div class="caja">
+      {{resultados}}
+    </div>
+  </div>
+
+  <div>
+    <h2>Gráfica</h2>
+    <div class="caja">
+      {{grafica}}
+    </div>
+  </div>
+</div>
