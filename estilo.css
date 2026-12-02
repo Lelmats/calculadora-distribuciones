@@ -74,7 +74,10 @@ td:last-child { text-align: right; font-family: "Courier New", monospace; font-w
 .librerias td:first-child { font-family: "Courier New", monospace; font-weight: bold; white-space: nowrap; vertical-align: top; }
 .librerias td:last-child { text-align: left; font-family: inherit; font-weight: normal; }
 .librerias td { padding: 16px 12px; font-size: 16px; }
-.librerias td:first-child { padding-right: 40px; }
+.librerias td:first-child { padding-right: 40px; width: 1%; }
+.librerias td { vertical-align: top; }
+.librerias ul { margin: 0; padding-left: 18px; }
+.librerias li { padding: 3px 0; }
 
 .grafica { width: 100%; height: auto; display: block; }
 
