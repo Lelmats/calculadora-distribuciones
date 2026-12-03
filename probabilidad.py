@@ -1,3 +1,4 @@
+# Max Rivera - Diciembre 12 de 2026 - Calculadora de distribuciones
 # Calculadora de distribuciones - Probabilidad y Estadistica (MOCA)
 # version web: este python corre dentro del navegador con pyscript
 # cada tema tiene su pagina en la carpeta html/
