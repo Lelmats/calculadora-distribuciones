@@ -70,6 +70,14 @@ def limites(texto):
     return float(t[1:]), float(t[1:])   # x = 2, un solo punto
 
 
+def funcion_de_x(texto):
+    # convierte un texto como "pi*x^2" en una funcion de python
+    # max(a, b) sirve para cobros por tramos, por ejemplo 99 + 10*max(x - 20, 0)
+    permitidas = {"__builtins__": {}, "exp": np.exp, "sqrt": np.sqrt, "pi": np.pi,
+                  "max": np.maximum, "min": np.minimum}
+    return lambda x: eval(texto.replace("^", "**"), permitidas, {"x": x})
+
+
 # ---------- graficas ----------
 
 def a_imagen(fig):
@@ -150,6 +158,14 @@ def distribucion(X, d, codigo, pregunta, xs=None, q="0.5"):
         huecos["percentil"] = f'<p class="respuesta">P(X ≤ x) = {q}  →  x = {X.ppf(q):.4f}</p>'
 
     huecos["respuesta"] = f'<p class="respuesta">P({escape(pregunta)}) = {p:.5f}</p>'
+
+    # valor esperado de una funcion: E[h(X)], por ejemplo el area esperada pi*x^2
+    texto_h = dato(d, "h", "x^2")
+    try:
+        esperado = X.expect(funcion_de_x(texto_h))
+        huecos["esperado"] = f'<p class="respuesta">E[{escape(texto_h)}] = {esperado:.4f}</p>'
+    except Exception as e:
+        huecos["esperado"] = f'<p class="error">no pude calcular E[h(X)]: {escape(str(e))}</p>'
     huecos["resumen"] = tabla([
         ("Media", round(X.mean(), 4)),
         ("Varianza", round(X.var(), 4)),
@@ -262,8 +278,7 @@ def va_continua(d):
         def f(x):
             return np.interp(x, xs_tabla, fs_tabla)
     else:
-        def f(x):
-            return eval(texto.replace("^", "**"), {"__builtins__": {}, "exp": np.exp, "sqrt": np.sqrt}, {"x": x})
+        f = funcion_de_x(texto)
 
     area = integrate.quad(f, A, B)[0]
     if abs(area - 1) > 0.01:
